@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="Tempat meluah perasaan dan menerima balasan surat peribadi daripada Harith. Bukan live chat atau kaunseling profesional, cuma seorang pendengar yang sudi membaca."
+      content="Tempat meluah perasaan dan menulis surat peribadi kepada Harith. Bukan live chat atau kaunseling profesional, cuma seorang pendengar yang sudi membaca."
     />
     <link rel="canonical" href="https://harith-demo.vercel.app/" />
     <meta name="theme-color" content="#8cc8f5" />
@@ -80,7 +80,6 @@
             <div class="nav-links">
               <a href="#pendengar" data-i18n="nav.listener">pendengar</a>
               <a href="#tulis" data-i18n="nav.write">tulis surat</a>
-              <a href="#balasan" data-i18n="nav.read">baca balasan</a>
               <a href="#tentang" data-i18n="nav.about">nota penting</a>
             </div>
 
@@ -108,8 +107,12 @@
                 href="#tulis"
                 class="px-btn-wrap px-corners-2 nav-desktop-cta"
               >
-                <span class="px-btn px-btn--grass px-btn--sm px-corners-2" data-i18n="nav.cta">
-                  mula meluah
+                <span class="px-btn px-btn--grass px-btn--sm px-corners-2">
+                  <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+                    <path d="M21 3L10.5 13.5" />
+                  </svg>
+                  <span data-i18n="nav.cta">mula meluah</span>
                 </span>
               </a>
 
@@ -135,15 +138,17 @@
       <div class="mobile-drawer-links">
         <a href="#pendengar" data-drawer-link data-i18n="nav.listener">pendengar</a>
         <a href="#tulis" data-drawer-link data-i18n="nav.write">tulis surat</a>
-        <a href="#balasan" data-drawer-link data-i18n="nav.read">baca balasan</a>
         <a href="#tentang" data-drawer-link data-i18n="nav.about">nota penting</a>
-        <a href="#desk" id="drawerDeskLink" data-drawer-link data-i18n="nav.desk">ruang harith</a>
       </div>
 
-      <div>
+      <div class="mobile-drawer-cta">
         <a href="#tulis" data-drawer-link class="px-btn-wrap px-corners-2">
-          <span class="px-btn px-btn--grass px-corners-2" data-i18n="nav.cta">
-            mula meluah
+          <span class="px-btn px-btn--grass px-corners-2">
+            <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+              <path d="M21 3L10.5 13.5" />
+            </svg>
+            <span data-i18n="nav.cta">mula meluah</span>
           </span>
         </a>
       </div>
@@ -173,13 +178,17 @@
           </h1>
 
           <p class="hero-tagline" data-i18n="hero.tagline">
-            Ruang tenang untuk berkongsi masalah hidup secara tertutup. Tulis seperti sepucuk surat, dan aku akan balas dengan ikhlas melalui laman ini.
+            Ruang tenang untuk berkongsi masalah hidup secara tertutup. Tulis seperti sepucuk surat, dan aku akan balas dengan ikhlas di WhatsApp.
           </p>
 
           <div class="hero-cta-row">
             <a href="#tulis" class="px-btn-wrap px-corners-2">
-              <span class="px-btn px-btn--ink px-corners-2" data-i18n="hero.primaryCta">
-                tulis surat sekarang
+              <span class="px-btn px-btn--ink px-corners-2">
+                <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+                  <path d="M21 3L10.5 13.5" />
+                </svg>
+                <span data-i18n="hero.primaryCta">tulis surat sekarang</span>
               </span>
             </a>
             <a href="#pendengar" class="px-btn-wrap px-corners-2">
@@ -219,9 +228,6 @@
           <div class="band-header">
             <div>
               <h2 class="section-heading" data-i18n="listener.heading">pendengar kamu</h2>
-              <p class="section-lead" data-i18n="listener.lead">
-                Buat masa ini, hanya pendengar lelaki yang tersedia. Surat kamu dibaca terus oleh Harith seorang sahaja.
-              </p>
             </div>
             <span class="px-frame px-frame--thin px-corners-2">
               <span class="px-badge px-badge--dark px-corners-2">
@@ -236,7 +242,7 @@
               <div class="px-window-bar">
                 <div class="px-window-title">
                   <span class="px-window-icon px-window-icon--grass" aria-hidden="true"></span>
-                  <span data-i18n="listener.windowTitle">profil_pendengar.mcmeta</span>
+                  <span data-i18n="listener.windowTitle">profil pendengar</span>
                 </div>
                 <div class="px-window-controls" aria-hidden="true">
                   <span></span><span></span><span></span>
@@ -246,16 +252,58 @@
               <div class="px-window-body">
                 <div class="listener-grid">
                   <div class="px-frame px-corners">
-                    <div class="portrait-card-inner px-corners">
-                      <div class="px-frame px-frame--thin px-corners">
-                        <div class="portrait-frame px-corners">
-                          <img
-                            src="assets/harith.jpg"
-                            alt="Foto profil Harith"
-                            loading="eager"
-                          />
+                    <div id="harithPortraitCard" class="portrait-card-inner px-corners">
+                      <div id="portraitBubble" class="portrait-bubble" aria-live="polite">
+                        <div class="px-frame px-frame--thin px-corners">
+                          <div id="portraitBubbleText" class="portrait-bubble-inner px-corners">
+                            hai! cerita je, aku sudi dengar.
+                          </div>
                         </div>
+                        <div class="portrait-bubble-tail" aria-hidden="true"></div>
                       </div>
+
+                      <div class="portrait-media-box">
+                        <button
+                          type="button"
+                          id="portraitInteractiveTrigger"
+                          class="portrait-trigger"
+                          aria-label="Klik gambar Harith"
+                        >
+                          <div class="px-frame px-frame--thin px-corners">
+                            <div class="portrait-frame portrait-frame--interactive px-corners">
+                              <img
+                                src="assets/harith.jpg"
+                                alt="Foto profil Harith"
+                                loading="eager"
+                              />
+                              <span class="portrait-glaze" aria-hidden="true"></span>
+                              <span class="portrait-pixel-peek" aria-hidden="true">
+                                <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+                                  <rect x="2" y="1" width="8" height="2" fill="#141820" />
+                                  <rect x="3" y="0" width="2" height="1" fill="#141820" />
+                                  <rect x="6" y="0" width="2" height="1" fill="#141820" />
+                                  <rect x="2" y="3" width="8" height="5" fill="#c88c64" />
+                                  <rect x="4" y="5" width="1" height="1" fill="#1c2431" />
+                                  <rect x="7" y="5" width="1" height="1" fill="#1c2431" />
+                                  <rect x="2" y="8" width="8" height="4" fill="#f05a28" />
+                                  <rect x="4" y="8" width="4" height="2" fill="#1c2431" />
+                                </svg>
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+
+                        <a href="#tulis" class="px-btn-wrap px-corners-2 portrait-cta-overlay">
+                          <span class="px-btn px-btn--grass px-btn--sm px-corners-2 portrait-cta">
+                            <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                              <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+                              <path d="M21 3L10.5 13.5" />
+                            </svg>
+                            <span data-i18n="listener.portraitCta">tulis kepada harith</span>
+                          </span>
+                        </a>
+                      </div>
+
                       <div class="portrait-meta">
                         <h3 class="portrait-name">Harith</h3>
                         <span class="px-badge px-badge--grass px-corners-2">
@@ -276,7 +324,7 @@
                           Hai, aku Harith. Aku bukan kaunselor bertauliah, cuma seorang kawan yang sanggup meluangkan masa membaca luahan hati kau dengan jujur tanpa menghukum.
                         </p>
                         <p class="listener-bio" data-i18n="listener.bio2">
-                          Setiap luahan yang kau hantar akan masuk ke WhatsApp aku supaya aku tahu ada surat baru menanti. Aku akan tulis balasan peribadi macam sepucuk surat di laman ini.
+                          Setiap luahan yang kau tulis akan terus dihantar ke WhatsApp aku supaya aku dapat membacanya dengan tenang. Aku akan membalas secara peribadi terus ke WhatsApp kamu.
                         </p>
                       </div>
 
@@ -315,20 +363,17 @@
           <div class="band-header">
             <div>
               <h2 class="section-heading" data-i18n="write.heading">tulis surat luahan</h2>
-              <p class="section-lead" data-i18n="write.lead">
-                Ceritakan apa yang sedang memberatkan fikiran kamu. Tiada format rasmi — tulis sahaja seperti bercakap dengan kawan.
-              </p>
             </div>
           </div>
 
           <div class="composer-layout">
-            <!-- Left: Book & Quill Form Window -->
+            <!-- Left: Letter Composer Window -->
             <div class="px-frame px-corners">
               <div class="px-window px-corners">
                 <div class="px-window-bar">
                   <div class="px-window-title">
                     <span class="px-window-icon px-window-icon--sun" aria-hidden="true"></span>
-                    <span data-i18n="write.windowTitle">buku_dan_pena.book</span>
+                    <span data-i18n="write.windowTitle">kertas luahan</span>
                   </div>
                   <div class="px-window-controls" aria-hidden="true">
                     <span></span><span></span><span></span>
@@ -424,8 +469,12 @@
                     <div class="form-footer">
                       <span id="charCounter" class="char-counter">0 / 2000</span>
                       <button type="submit" class="px-btn-wrap px-corners-2">
-                        <span class="px-btn px-btn--grass px-corners-2" data-i18n="write.submitBtn">
-                          sediakan surat &amp; hantar
+                        <span class="px-btn px-btn--grass px-corners-2">
+                          <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                            <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+                            <path d="M21 3L10.5 13.5" />
+                          </svg>
+                          <span data-i18n="write.submitBtn">sediakan surat &amp; hantar</span>
                         </span>
                       </button>
                     </div>
@@ -435,21 +484,21 @@
                   <div id="handoffPanel" class="handoff-box px-corners hidden" aria-live="polite">
                     <span class="px-badge px-badge--dark px-corners-2">
                       <span class="px-dot" aria-hidden="true"></span>
-                      <span data-i18n="handoff.badge">surat berjaya dibungkus</span>
+                      <span data-i18n="handoff.badge">surat sedia dihantar</span>
                     </span>
 
                     <h3 class="guide-title" style="margin-top: 14px" data-i18n="handoff.title">
-                      Satu langkah lagi — maklumkan Harith di WhatsApp
+                      Satu langkah lagi — hantar surat ke WhatsApp Harith
                     </h3>
                     <p style="margin: 0; color: var(--color-ink-soft)" data-i18n="handoff.desc">
-                      Tekan butang hijau di bawah untuk membuka WhatsApp Harith dengan surat serta pautan balasan peribadi kamu. Simpan juga kod surat di bawah untuk menyemak balasan di peranti ini.
+                      Tekan butang hijau di bawah untuk membuka WhatsApp Harith dengan surat kamu yang telah disusun kemas, atau salin mesej surat jika perlu.
                     </p>
 
                     <div class="handoff-code-row">
                       <span class="code-pill px-corners" id="generatedCode">HRT-0000</span>
                       <button type="button" id="copyCodeBtn" class="px-btn-wrap px-corners-2">
                         <span class="px-btn px-btn--paper px-btn--sm px-corners-2" data-i18n="handoff.copyCode">
-                          salin kod
+                          salin rujukan
                         </span>
                       </button>
                     </div>
@@ -462,14 +511,18 @@
                         rel="noopener noreferrer"
                         class="px-btn-wrap px-corners-2"
                       >
-                        <span class="px-btn px-btn--grass px-corners-2" data-i18n="handoff.waBtn">
-                          hantar ke whatsapp harith
+                        <span class="px-btn px-btn--grass px-corners-2">
+                          <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                            <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+                            <path d="M21 3L10.5 13.5" />
+                          </svg>
+                          <span data-i18n="handoff.waBtn">hantar ke whatsapp harith</span>
                         </span>
                       </a>
 
                       <button type="button" id="copyWaTextBtn" class="px-btn-wrap px-corners-2">
                         <span class="px-btn px-btn--paper px-corners-2" data-i18n="handoff.copyMsgBtn">
-                          salin mesej &amp; pautan
+                          salin mesej surat
                         </span>
                       </button>
 
@@ -484,7 +537,7 @@
               </div>
             </div>
 
-            <!-- Right: How It Works Guide -->
+            <!-- Right: How It Works + Privacy + Safety Note (#tentang) -->
             <aside class="side-guide">
               <div class="px-frame px-corners">
                 <div class="guide-card-inner px-corners">
@@ -493,19 +546,19 @@
                     <li>
                       <span class="step-num px-corners">1</span>
                       <span data-i18n="guide.step1">
-                        Isi nama/samaran, nombor WhatsApp kamu, dan tulis luahan hati kamu.
+                        Isi nama/samaran, nombor WhatsApp kamu, dan tulis apa sahaja yang terbuku di hati.
                       </span>
                     </li>
                     <li>
                       <span class="step-num px-corners">2</span>
                       <span data-i18n="guide.step2">
-                        Klik butang WhatsApp untuk maklumkan Harith (6019-882 5970) bahawa ada surat baru.
+                        Tekan butang hantar untuk membuka WhatsApp Harith (019-882 5970) bersama teks surat kamu.
                       </span>
                     </li>
                     <li>
                       <span class="step-num px-corners">3</span>
                       <span data-i18n="guide.step3">
-                        Harith baca dan tulis balasan peribadi di laman ini, lalu hantar pautan surat rahsia kepada WhatsApp kamu.
+                        Harith membaca setiap luahan dengan ikhlas dan membalas secara peribadi terus ke WhatsApp kamu dalam 24–48 jam.
                       </span>
                     </li>
                   </ol>
@@ -513,259 +566,27 @@
               </div>
 
               <div class="px-frame px-corners">
-                <div class="guide-card-inner px-corners" style="background-color: var(--color-paper)">
+                <div class="guide-card-inner guide-card-inner--paper px-corners">
                   <h3 class="guide-title" data-i18n="guide.privacyTitle">janji privasi</h3>
-                  <p style="margin: 0; color: var(--color-ink-soft); font-size: 15px" data-i18n="guide.privacyBody">
-                    Tiada pangkalan data awam. Surat kamu hanya disimpan dalam pelayar peranti ini dan dikodkan ke dalam pautan peribadi antara kamu dan Harith.
+                  <p class="guide-body" data-i18n="guide.privacyBody">
+                    Tiada pangkalan data awam. Luahan kamu tidak dipaparkan kepada sesiapa dan hanya dihantar secara terus ke WhatsApp Harith.
                   </p>
                 </div>
               </div>
-            </aside>
-          </div>
-        </div>
-      </section>
 
-      <!-- Read Reply & Safety Section (#balasan & #tentang) -->
-      <section id="balasan" class="band">
-        <div class="container">
-          <div class="split-2">
-            <!-- Left: Check / Open Letter Reply -->
-            <div class="px-frame px-corners">
-              <div class="px-window px-corners" style="height: 100%">
-                <div class="px-window-bar">
-                  <div class="px-window-title">
-                    <span class="px-window-icon" aria-hidden="true"></span>
-                    <span data-i18n="read.windowTitle">peti_surat.inbox</span>
-                  </div>
-                  <div class="px-window-controls" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                </div>
-
-                <div class="px-window-body">
-                  <h3 class="guide-title" data-i18n="read.heading">semak &amp; baca balasan</h3>
-                  <p style="margin: 0; color: var(--color-ink-soft); font-size: 15px" data-i18n="read.desc">
-                    Jika Harith sudah menghantar pautan surat (#surat=...), terus klik pautan itu. Atau masukkan kod surat kamu di peranti ini:
-                  </p>
-
-                  <form id="lookupForm" class="lookup-row">
-                    <div class="px-frame px-frame--thin px-corners">
-                      <input
-                        id="lookupCodeInput"
-                        type="text"
-                        class="px-input px-corners"
-                        data-i18n-placeholder="read.codePlaceholder"
-                        placeholder="Kod cth: HRT-4829"
-                      />
-                    </div>
-                    <button type="submit" class="px-btn-wrap px-corners-2">
-                      <span class="px-btn px-btn--ink px-btn--sm px-corners-2" data-i18n="read.openBtn">
-                        buka surat
-                      </span>
-                    </button>
-                  </form>
-
-                  <div style="margin-top: 14px">
-                    <button type="button" id="loadDemoReplyBtn" class="px-btn-wrap px-corners-2">
-                      <span class="px-btn px-btn--muted px-btn--sm px-corners-2" data-i18n="read.demoBtn">
-                        lihat contoh surat balasan (demo)
-                      </span>
-                    </button>
-                  </div>
-
-                  <div id="localLettersList" class="recent-letters"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Non-Counselling Disclaimer (#tentang) -->
-            <div id="tentang" class="px-frame px-corners">
-              <div class="safety-card px-corners">
-                <div>
-                  <span class="px-badge px-badge--dark px-corners-2" style="margin-bottom: 14px">
+              <div id="tentang" class="px-frame px-corners">
+                <div class="safety-card px-corners">
+                  <span class="px-badge px-badge--dark px-corners-2">
                     <span class="px-dot px-dot--sun" aria-hidden="true"></span>
                     <span data-i18n="safety.badge">nota penting</span>
                   </span>
                   <h3 class="guide-title" data-i18n="safety.title">bukan kaunseling profesional</h3>
-                  <p style="margin: 0; color: var(--color-ink-soft); font-size: 15px" data-i18n="safety.body">
+                  <p class="guide-body" data-i18n="safety.body">
                     Laman ini ialah ruang sokongan sesama insan daripada seorang pendengar biasa, bukan pengganti ahli terapi, doktor, atau pakar psikologi.
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- Book & Quill Letter Reader Display -->
-          <div id="letterReaderCard" class="letter-sheet hidden" aria-live="polite">
-            <div class="px-frame px-corners">
-              <div class="px-window px-corners">
-                <div class="px-window-bar">
-                  <div class="px-window-title">
-                    <span class="px-window-icon px-window-icon--grass" aria-hidden="true"></span>
-                    <span id="readerWindowTitle">surat_balasan_harith.letter</span>
-                  </div>
-                  <div class="px-window-controls" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                </div>
-
-                <div class="px-window-body book-paper">
-                  <div class="letter-header">
-                    <div class="letter-author">
-                      <div class="letter-author-img px-corners">
-                        <img src="assets/harith.jpg" alt="Harith" />
-                      </div>
-                      <div>
-                        <div class="font-pixel" style="font-size: 24px; line-height: 1">
-                          <span data-i18n="reader.fromHarith">Balasan daripada Harith</span>
-                        </div>
-                        <div id="readerMeta" style="font-size: 14px; color: var(--color-ink-soft)"></div>
-                      </div>
-                    </div>
-
-                    <button type="button" id="closeReaderBtn" class="px-btn-wrap px-corners-2">
-                      <span class="px-btn px-btn--paper px-btn--sm px-corners-2" data-i18n="reader.close">
-                        tutup
-                      </span>
-                    </button>
-                  </div>
-
-                  <p id="readerReplyBody" class="letter-body-text"></p>
-
-                  <details class="letter-original-toggle">
-                    <summary data-i18n="reader.originalToggle">lihat surat asal kamu</summary>
-                    <div id="readerOriginalBody" class="letter-original-quote px-corners"></div>
-                  </details>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Harith Reply Desk (#desk) -->
-      <section id="desk" class="desk-section hidden" aria-labelledby="deskHeading">
-        <div class="container">
-          <div class="px-frame px-corners">
-            <div class="px-window px-corners">
-              <div class="px-window-bar">
-                <div class="px-window-title">
-                  <span class="px-window-icon px-window-icon--sun" aria-hidden="true"></span>
-                  <span id="deskHeading" data-i18n="desk.windowTitle">ruang_harith_balas_surat.desk</span>
-                </div>
-                <div class="px-window-controls" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-              </div>
-
-              <div class="px-window-body">
-                <div class="band-header" style="margin-bottom: 20px">
-                  <div>
-                    <h2 class="guide-title" style="font-size: 36px; margin-bottom: 6px" data-i18n="desk.title">
-                      Ruang Harith — Tulis Balasan Surat
-                    </h2>
-                    <p style="margin: 0; color: var(--color-ink-soft); font-size: 15px" data-i18n="desk.lead">
-                      Pilih surat masuk dari WhatsApp (#desk=...) atau senarai peranti ini, tulis balasan ikhlas, dan jana pautan peribadi untuk dihantar semula kepada pengirim.
-                    </p>
-                  </div>
-                  <button type="button" id="closeDeskBtn" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn px-btn--muted px-btn--sm px-corners-2" data-i18n="desk.hideBtn">
-                      sorok ruang harith
-                    </span>
-                  </button>
-                </div>
-
-                <div class="desk-grid">
-                  <div>
-                    <div class="px-frame px-frame--thin px-corners">
-                      <div class="desk-inbox px-corners">
-                        <div class="font-pixel" style="font-size: 20px" data-i18n="desk.inboxTitle">
-                          surat masuk
-                        </div>
-                        <div id="deskInboxList"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="px-frame px-corners">
-                    <div class="book-paper px-corners">
-                      <div id="deskEmptyState" style="color: var(--color-ink-soft)" data-i18n="desk.empty">
-                        Tiada surat dipilih lagi. Hantar satu surat ujian di atas atau buka pautan #desk= daripada WhatsApp.
-                      </div>
-
-                      <div id="deskComposer" class="hidden">
-                        <div class="letter-header">
-                          <div>
-                            <div class="font-pixel" style="font-size: 26px; line-height: 1" id="deskSenderName"></div>
-                            <div style="font-size: 14px; color: var(--color-ink-soft)" id="deskSenderMeta"></div>
-                          </div>
-                          <span class="px-badge px-corners-2" id="deskLetterCode">HRT-0000</span>
-                        </div>
-
-                        <div style="margin-bottom: 18px">
-                          <div class="font-pixel" style="font-size: 19px; margin-bottom: 6px" data-i18n="desk.visitorLetterLabel">
-                            Luahan Pengirim:
-                          </div>
-                          <div id="deskIncomingText" class="letter-original-quote px-corners" style="margin-top: 0; color: var(--color-ink)"></div>
-                        </div>
-
-                        <div class="field">
-                          <label for="deskReplyInput" class="field-label">
-                            <span data-i18n="desk.replyLabel">Surat Balasan Harith</span>
-                          </label>
-                          <div class="px-frame px-frame--thin px-corners">
-                            <textarea
-                              id="deskReplyInput"
-                              class="px-textarea px-corners"
-                              maxlength="3000"
-                              data-i18n-placeholder="desk.replyPlaceholder"
-                              placeholder="Tulis balasan peribadi seperti sepucuk surat..."
-                            ></textarea>
-                          </div>
-                        </div>
-
-                        <div class="handoff-actions">
-                          <button type="button" id="generateReplyLinkBtn" class="px-btn-wrap px-corners-2">
-                            <span class="px-btn px-btn--grass px-corners-2" data-i18n="desk.generateBtn">
-                              simpan &amp; jana pautan balasan
-                            </span>
-                          </button>
-                        </div>
-
-                        <div id="deskReplyReady" class="handoff-box px-corners hidden" style="margin-top: 18px">
-                          <div class="font-pixel" style="font-size: 22px; margin-bottom: 8px" data-i18n="desk.readyTitle">
-                            Pautan surat peribadi sedia dihantar!
-                          </div>
-                          <div class="handoff-actions" style="margin-top: 10px">
-                            <a
-                              id="deskSendVisitorWaBtn"
-                              href="#"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="px-btn-wrap px-corners-2"
-                            >
-                              <span class="px-btn px-btn--grass px-btn--sm px-corners-2" data-i18n="desk.sendWaBtn">
-                                hantar pautan ke whatsapp pengirim
-                              </span>
-                            </a>
-                            <button type="button" id="deskCopyReplyUrlBtn" class="px-btn-wrap px-corners-2">
-                              <span class="px-btn px-btn--paper px-btn--sm px-corners-2" data-i18n="desk.copyUrlBtn">
-                                salin pautan #surat
-                              </span>
-                            </button>
-                            <button type="button" id="deskPreviewReplyBtn" class="px-btn-wrap px-corners-2">
-                              <span class="px-btn px-btn--ink px-btn--sm px-corners-2" data-i18n="desk.previewBtn">
-                                pratonton surat
-                              </span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -808,7 +629,7 @@
             <div class="px-frame px-corners">
               <div class="contact-card-inner px-corners">
                 <p style="margin: 0; color: var(--color-ink-soft)" data-i18n="contact.body">
-                  Kalau nak tulis surat penuh, guna borang di atas. Kalau sekadar nak tanya atau maklumkan sesuatu terus di WhatsApp, tekan sahaja butang di bawah.
+                  Kalau nak luahkan semuanya dengan tenang, tulis surat di borang atas. Kalau sekadar nak bertanya sesuatu dahulu, terus hubungi WhatsApp di bawah.
                 </p>
                 <div class="contact-actions">
                   <a
@@ -826,8 +647,12 @@
                     </span>
                   </a>
                   <a href="#tulis" class="px-btn-wrap px-corners-2">
-                    <span class="px-btn px-btn--ink px-corners-2" data-i18n="contact.writeBtn">
-                      tulis surat
+                    <span class="px-btn px-btn--ink px-corners-2">
+                      <svg class="px-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M21 3L3 10.5l7.5 3L13.5 21L21 3z" />
+                        <path d="M21 3L10.5 13.5" />
+                      </svg>
+                      <span data-i18n="contact.writeBtn">tulis surat</span>
                     </span>
                   </a>
                 </div>
@@ -840,9 +665,6 @@
               <div class="footer-bar px-corners">
                 <span data-i18n="footer.credit">harith. · ruang meluah peribadi · 2026</span>
                 <div class="footer-links">
-                  <button type="button" id="openDeskFooterBtn" data-i18n="footer.desk">
-                    ruang harith (balas surat)
-                  </button>
                   <a href="#top" data-i18n="footer.top">kembali ke atas ↑</a>
                 </div>
               </div>
